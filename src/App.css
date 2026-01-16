@@ -1,0 +1,337 @@
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: radial-gradient(circle at top left, #0079bf 0, #026aa7 40%, #055a8c 100%);
+  color: #172b4d;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.board-select {
+  border-radius: 0.3rem;
+  border: none;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.board-title-display {
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.3rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-input {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  border: none;
+  min-width: 180px;
+}
+
+.filter-select {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  border: none;
+}
+
+.board-main {
+  flex: 1;
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+
+.board-canvas {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.list-column {
+  background: #ebecf0;
+  border-radius: 0.3rem;
+  padding: 0.5rem;
+  min-width: 270px;
+  max-width: 270px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 130px);
+}
+
+.list-header {
+  padding: 0.15rem 0.25rem 0.5rem;
+}
+
+.list-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.card-item {
+  background: #fff;
+  border-radius: 0.3rem;
+  box-shadow: 0 1px 0 rgba(9, 30, 66, 0.3);
+  padding: 0.45rem 0.5rem 0.4rem;
+  cursor: grab;
+}
+
+.card-item:active {
+  cursor: grabbing;
+}
+
+.card-title {
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.card-labels-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0.3rem;
+}
+
+.card-label-pill {
+  width: 36px;
+  height: 6px;
+  border-radius: 4px;
+}
+
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.2rem;
+  background-color: #e4f0f6;
+  color: #172b4d;
+}
+
+.card-avatars {
+  display: flex;
+  gap: 2px;
+}
+
+.avatar-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #dfe1e6;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.add-card-btn {
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.45rem;
+  text-align: left;
+  border-radius: 0.3rem;
+  border: none;
+  background: transparent;
+  color: #5e6c84;
+  font-size: 0.85rem;
+}
+
+.add-card-btn:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.add-list-btn {
+  min-width: 270px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 0.3rem;
+  border: none;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.add-list-btn:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.loading {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .board-canvas {
+    align-items: stretch;
+  }
+}
+
+.card-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 4rem;
+  z-index: 50;
+}
+
+.card-modal {
+  background: #f4f5f7;
+  border-radius: 0.4rem;
+  width: 600px;
+  max-width: 95vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 24px rgba(9, 30, 66, 0.25);
+}
+
+.card-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.card-modal-title-input {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0.3rem;
+}
+
+.card-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.card-modal-section {
+  margin-bottom: 0.75rem;
+}
+
+.card-modal-textarea {
+  width: 100%;
+  border-radius: 0.3rem;
+  border: 1px solid #dfe1e6;
+  padding: 0.4rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #5e6c84;
+}
+
+.side-by-side {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.pill-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pill-option {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.pill-color {
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.checklist-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.small-button {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  border: none;
+  background: #0079bf;
+  color: #fff;
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.checklist-text.done {
+  text-decoration: line-through;
+  color: #5e6c84;
+}
+
+.checklist-empty {
+  font-size: 0.8rem;
+  color: #5e6c84;
+}
